@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Press_Start_2P, Pixelify_Sans } from "next/font/google";
+import { Press_Start_2P, VT323 } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 
@@ -9,9 +9,10 @@ const pressStart = Press_Start_2P({
   variable: "--font-press-start",
 });
 
-const pixelify = Pixelify_Sans({
+const vt323 = VT323({
+  weight: "400",
   subsets: ["latin"],
-  variable: "--font-pixelify",
+  variable: "--font-vt323",
 });
 
 export const metadata: Metadata = {
@@ -23,7 +24,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${pressStart.variable} ${pixelify.variable}`}>
+    <html
+      lang="en"
+      className={`${pressStart.variable} ${vt323.variable}`}
+      suppressHydrationWarning
+    >
       <body className="font-body">
         <AuthProvider>{children}</AuthProvider>
       </body>
