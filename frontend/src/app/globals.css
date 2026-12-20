@@ -122,3 +122,8 @@ canvas {
     rgba(0, 0, 0, 0.28) 16px
   );
 }
+
+.pixel-input option {
+  background: var(--px-night);
+  color: var(--px-ink);
+}

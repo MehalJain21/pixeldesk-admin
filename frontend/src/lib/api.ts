@@ -55,3 +55,36 @@ export async function apiFetch<T>(
 
   return data as T;
 }
+
+// Downloads a file that needs the login token (a normal link cannot send it)
+export async function downloadFile(
+  path: string,
+  filename: string
+): Promise<void> {
+  const token = getToken();
+  let response: Response;
+
+  try {
+    response = await fetch(`${API_URL}${path}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+  } catch {
+    throw new ApiError("Cannot reach the server. Is the backend running?", 0);
+  }
+
+  if (!response.ok) {
+    throw new ApiError("Download failed", response.status);
+  }
+
+  const blob = await response.blob();
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+}

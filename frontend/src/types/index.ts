@@ -58,3 +58,25 @@ export interface HeatmapDay {
   date: string;
   count: number;
 }
+
+export type ClientStatus = "ACTIVE" | "INACTIVE" | "LEAD";
+
+export interface Client {
+  id: number;
+  name: string;
+  email: string;
+  phone: string | null;
+  company: string | null;
+  address: string | null;
+  status: ClientStatus;
+  healthScore: number;
+  createdAt: string;
+  _count?: { invoices: number };
+}
+
+export interface Pagination {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
