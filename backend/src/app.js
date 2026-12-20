@@ -7,6 +7,7 @@ const authRoutes = require("./routes/auth.routes");
 const clientRoutes = require("./routes/client.routes");
 const invoiceRoutes = require("./routes/invoice.routes");
 const emailRoutes = require("./routes/email.routes");
+const dashboardRoutes = require("./routes/dashboard.routes");
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/clients", clientRoutes);
 app.use("/api/invoices", invoiceRoutes);
 app.use("/api/email-logs", emailRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
 // If no route matched
 app.use((req, res) => {
