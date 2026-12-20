@@ -1,0 +1,249 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------- ENUMS ----------
+enum Role {
+  ADMIN
+  MANAGER
+  VIEWER
+}
+
+enum ClientStatus {
+  ACTIVE
+  INACTIVE
+  LEAD
+}
+
+enum InvoiceStatus {
+  DRAFT
+  SENT
+  PAID
+  OVERDUE
+}
+
+enum EmailStatus {
+  SENT
+  FAILED
+}
+
+// ---------- USERS ----------
+model User {
+  id               Int       @id @default(autoincrement())
+  name             String
+  email            String    @unique
+  password         String
+  role             Role      @default(VIEWER)
+  avatar           String?
+  refreshToken     String?
+  resetToken       String?
+  resetTokenExpiry DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  loginHistory  LoginHistory[]
+  auditLogs     AuditLog[]
+  notifications Notification[]
+  clientNotes   ClientNote[]
+  webhooks      Webhook[]
+  xp            UserXp?
+  badges        UserBadge[]
+}
+
+model LoginHistory {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  ipAddress String?
+  device    String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ---------- CLIENTS ----------
+model Client {
+  id          Int          @id @default(autoincrement())
+  name        String
+  email       String
+  phone       String?
+  company     String?
+  address     String?
+  status      ClientStatus @default(LEAD)
+  healthScore Int          @default(100)
+  deletedAt   DateTime?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  invoices  Invoice[]
+  emailLogs EmailLog[]
+  notes     ClientNote[]
+  tags      ClientTag[]
+}
+
+model Tag {
+  id    Int         @id @default(autoincrement())
+  name  String      @unique
+  color String      @default("#22c55e")
+  clients ClientTag[]
+}
+
+model ClientTag {
+  clientId Int
+  tagId    Int
+
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  tag    Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([clientId, tagId])
+}
+
+model ClientNote {
+  id        Int      @id @default(autoincrement())
+  clientId  Int
+  userId    Int
+  text      String
+  isDone    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id])
+}
+
+// ---------- INVOICES ----------
+model Invoice {
+  id            Int           @id @default(autoincrement())
+  invoiceNumber String        @unique
+  clientId      Int
+  status        InvoiceStatus @default(DRAFT)
+  total         Decimal       @db.Decimal(10, 2)
+  issueDate     DateTime      @default(now())
+  dueDate       DateTime
+  paidAt        DateTime?
+  deletedAt     DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  client    Client        @relation(fields: [clientId], references: [id])
+  items     InvoiceItem[]
+  emailLogs EmailLog[]
+}
+
+model InvoiceItem {
+  id          Int     @id @default(autoincrement())
+  invoiceId   Int
+  description String
+  quantity    Int
+  price       Decimal @db.Decimal(10, 2)
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+}
+
+// ---------- EMAILS ----------
+model EmailTemplate {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  subject   String
+  body      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  emailLogs EmailLog[]
+}
+
+model EmailLog {
+  id         Int         @id @default(autoincrement())
+  clientId   Int?
+  invoiceId  Int?
+  templateId Int?
+  toEmail    String
+  subject    String
+  body       String
+  status     EmailStatus
+  error      String?
+  attempts   Int         @default(1)
+  sentAt     DateTime    @default(now())
+
+  client   Client?        @relation(fields: [clientId], references: [id])
+  invoice  Invoice?       @relation(fields: [invoiceId], references: [id])
+  template EmailTemplate? @relation(fields: [templateId], references: [id])
+}
+
+// ---------- NOTIFICATIONS AND AUDIT ----------
+model Notification {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  type      String
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  userId    Int?
+  action    String
+  entity    String
+  entityId  Int?
+  details   Json?
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+}
+
+// ---------- GAMIFICATION ----------
+model UserXp {
+  id     Int @id @default(autoincrement())
+  userId Int @unique
+  xp     Int @default(0)
+  level  Int @default(1)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Badge {
+  id          Int    @id @default(autoincrement())
+  name        String @unique
+  description String
+  icon        String
+  xpRequired  Int
+
+  users UserBadge[]
+}
+
+model UserBadge {
+  userId    Int
+  badgeId   Int
+  earnedAt  DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badge Badge @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+
+  @@id([userId, badgeId])
+}
+
+// ---------- WEBHOOKS ----------
+model Webhook {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  url       String
+  event     String
+  secret    String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

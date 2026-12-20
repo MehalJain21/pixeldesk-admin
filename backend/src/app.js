@@ -1,0 +1,27 @@
+const express = require("express");
+const cors = require("cors");
+const helmet = require("helmet");
+const morgan = require("morgan");
+
+const authRoutes = require("./routes/auth.routes");
+
+const app = express();
+
+app.use(helmet());
+app.use(cors({ origin: process.env.CLIENT_URL }));
+app.use(express.json());
+app.use(morgan("dev"));
+
+// Health check API
+app.get("/api/health", (req, res) => {
+  res.json({ status: "OK", app: "PixelDesk Admin", time: new Date() });
+});
+
+app.use("/api/auth", authRoutes);
+
+// If no route matched
+app.use((req, res) => {
+  res.status(404).json({ message: "Route not found" });
+});
+
+module.exports = app;
