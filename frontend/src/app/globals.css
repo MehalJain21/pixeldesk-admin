@@ -111,3 +111,14 @@ canvas {
 .blink {
   animation: blink 1s steps(1) infinite;
 }
+
+/* Chart bars look like stacked pixel blocks */
+.pixel-bar {
+  background-image: repeating-linear-gradient(
+    to top,
+    transparent 0,
+    transparent 12px,
+    rgba(0, 0, 0, 0.28) 12px,
+    rgba(0, 0, 0, 0.28) 16px
+  );
+}
