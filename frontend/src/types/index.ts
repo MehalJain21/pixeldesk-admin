@@ -109,3 +109,27 @@ export interface Invoice {
   items?: InvoiceItem[];
   _count?: { items: number };
 }
+
+
+export type EmailStatus = "SENT" | "FAILED";
+
+export interface EmailLog {
+  id: number;
+  clientId: number | null;
+  invoiceId: number | null;
+  toEmail: string;
+  subject: string;
+  status: EmailStatus;
+  error: string | null;
+  attempts: number;
+  sentAt: string;
+  body?: string;
+  client?: { id: number; name: string; email?: string } | null;
+  invoice?: { id: number; invoiceNumber: string; status?: InvoiceStatus } | null;
+}
+
+export interface EmailStats {
+  total: number;
+  sent: number;
+  failed: number;
+}

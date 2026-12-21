@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { label: "Dashboard", href: "/dashboard", icon: "🏠", ready: true },
   { label: "Clients", href: "/clients", icon: "👥", ready: true},
   { label: "Invoices", href: "/invoices", icon: "🧾", ready: true },
-  { label: "Email Logs", href: "/email-logs", icon: "✉️", ready: false },
+  { label: "Email Logs", href: "/email-logs", icon: "✉️", ready: true },
 ];
 
 export default function Sidebar() {

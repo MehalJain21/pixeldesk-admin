@@ -52,3 +52,15 @@ export function formatDate(dateString: string): string {
     timeZone: "UTC",
   });
 }
+
+
+// "2026-12-21T05:38:00Z" becomes "21 Dec 2026, 11:08 am" (in your own time zone)
+export function formatDateTime(dateString: string): string {
+  return new Date(dateString).toLocaleString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
