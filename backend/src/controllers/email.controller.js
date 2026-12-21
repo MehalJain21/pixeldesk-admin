@@ -1,5 +1,6 @@
 const prisma = require("../config/prisma");
 const { logAudit } = require("../utils/audit");
+const { awardXp } = require("../services/gamification.service");
 const {
   sendAndLog,
   resendLog,
@@ -187,7 +188,11 @@ async function resendEmail(req, res) {
       });
     }
 
-    res.json({ message: "Email sent again", log: updated });
+     // Only fixing a failed email earns XP, so resending good emails cannot be farmed
+    const reward =
+      log.status === "FAILED" ? await awardXp(req.user.id, "EMAIL_FIXED") : null;
+
+    res.json({ message: "Email sent again", log: updated, reward });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Something went wrong" });
@@ -288,7 +293,9 @@ async function sendInvoiceEmail(req, res) {
       emailLogId: log.id,
     });
 
-    res.json({ message: "Invoice sent by email", emailLogId: log.id });
+      const reward = await awardXp(req.user.id, "INVOICE_SENT");
+
+    res.json({ message: "Invoice sent by email", emailLogId: log.id, reward });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Something went wrong" });

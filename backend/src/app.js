@@ -9,6 +9,7 @@ const invoiceRoutes = require("./routes/invoice.routes");
 const emailRoutes = require("./routes/email.routes");
 const dashboardRoutes = require("./routes/dashboard.routes");
 const trashRoutes = require("./routes/trash.routes");
+const gamificationRoutes = require("./routes/gamification.routes");
 
 const app = express();
 
@@ -28,6 +29,7 @@ app.use("/api/invoices", invoiceRoutes);
 app.use("/api/email-logs", emailRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/trash", trashRoutes);
+app.use("/api/gamification", gamificationRoutes);
 
 // If no route matched
 app.use((req, res) => {

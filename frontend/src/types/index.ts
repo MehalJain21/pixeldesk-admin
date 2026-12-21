@@ -148,3 +148,47 @@ export interface TrashItem {
   clientInTrash?: boolean;
   deletedAt: string;
 }
+
+export interface Reward {
+  gained: number;
+  reason: string;
+  xp: number;
+  level: number;
+  leveledUp: boolean;
+  newBadges: { name: string; icon: string }[];
+}
+
+export interface BadgeInfo {
+  id: number;
+  name: string;
+  description: string;
+  icon: string;
+  xpRequired: number;
+  earned: boolean;
+  earnedAt: string | null;
+}
+
+export interface XpRule {
+  reason: string;
+  label: string;
+  xp: number;
+}
+
+export interface XpProgress {
+  xp: number;
+  level: number;
+  xpInLevel: number;
+  xpPerLevel: number;
+  badges: BadgeInfo[];
+  nextBadge: BadgeInfo | null;
+  rules: XpRule[];
+}
+
+export interface LeaderboardRow {
+  rank: number;
+  userId: number;
+  name: string;
+  role: Role;
+  xp: number;
+  level: number;
+}

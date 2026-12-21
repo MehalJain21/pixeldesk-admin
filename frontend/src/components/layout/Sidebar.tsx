@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { label: "Clients", href: "/clients", icon: "👥", staffOnly: false },
   { label: "Invoices", href: "/invoices", icon: "🧾", staffOnly: false },
   { label: "Email Logs", href: "/email-logs", icon: "✉️", staffOnly: false },
+   { label: "Progress", href: "/progress", icon: "🏆", staffOnly: false },
   { label: "Trash", href: "/trash", icon: "🗑️", staffOnly: true },
 ];
 

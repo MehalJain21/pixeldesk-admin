@@ -1,5 +1,6 @@
 const prisma = require("../config/prisma");
 const { logAudit } = require("../utils/audit");
+const { awardXp } = require("../services/gamification.service");
 const {
   generateInvoiceNumber,
   cleanItems,
@@ -162,7 +163,9 @@ async function createInvoice(req, res) {
       total,
     });
 
-    res.status(201).json({ message: "Invoice created", invoice });
+       const reward = await awardXp(req.user.id, "INVOICE_CREATED");
+
+    res.status(201).json({ message: "Invoice created", invoice, reward });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Something went wrong" });
@@ -296,7 +299,10 @@ async function updateInvoiceStatus(req, res) {
       to: status,
     });
 
-    res.json({ message: `Invoice marked as ${status}`, invoice });
+      const reward =
+      status === "PAID" ? await awardXp(req.user.id, "INVOICE_PAID") : null;
+
+    res.json({ message: `Invoice marked as ${status}`, invoice, reward });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Something went wrong" });

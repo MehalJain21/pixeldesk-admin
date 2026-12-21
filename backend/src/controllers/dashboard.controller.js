@@ -237,6 +237,8 @@ const ACTION_WORDS = {
   SEND_INVOICE: "sent",
   SEND_INVOICE_FAILED: "failed to send",
   RESEND_EMAIL: "resent",
+  RESTORE: "restored",
+  DELETE_FOREVER: "erased for good",
 };
 
 // GET /api/dashboard/recent-activity?limit=10

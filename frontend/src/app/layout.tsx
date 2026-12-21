@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Press_Start_2P, VT323 } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
+import RewardToasts from "@/components/ui/RewardToasts";
 
 const pressStart = Press_Start_2P({
   weight: "400",
@@ -30,7 +31,10 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="font-body">
-        <AuthProvider>{children}</AuthProvider>
+        <AuthProvider>
+          {children}
+          <RewardToasts />
+        </AuthProvider>
       </body>
     </html>
   );

@@ -1,5 +1,6 @@
 const prisma = require("../config/prisma");
 const { logAudit } = require("../utils/audit");
+const { awardXp } = require("../services/gamification.service");
 
 const VALID_STATUS = ["ACTIVE", "INACTIVE", "LEAD"];
 const SORT_FIELDS = ["name", "company", "status", "createdAt"];
@@ -138,7 +139,9 @@ async function createClient(req, res) {
       name: client.name,
     });
 
-    res.status(201).json({ message: "Client created", client });
+        const reward = await awardXp(req.user.id, "CLIENT_CREATED");
+
+    res.status(201).json({ message: "Client created", client, reward });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Something went wrong" });

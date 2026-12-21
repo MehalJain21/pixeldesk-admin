@@ -53,6 +53,13 @@ export async function apiFetch<T>(
     throw new ApiError(data?.message ?? "Something went wrong", response.status);
   }
 
+   // When the server gives XP for an action, it tells us here
+  if (data?.reward && typeof window !== "undefined") {
+    window.dispatchEvent(
+      new CustomEvent("pixeldesk:reward", { detail: data.reward })
+    );
+  }
+
   return data as T;
 }
 
