@@ -133,3 +133,18 @@ export interface EmailStats {
   sent: number;
   failed: number;
 }
+
+export type TrashType = "clients" | "invoices";
+
+export interface TrashItem {
+  type: TrashType;
+  id: number;
+  title: string;
+  subtitle: string;
+  detail?: string | null;
+  invoiceCount?: number;
+  amount?: number;
+  status?: InvoiceStatus;
+  clientInTrash?: boolean;
+  deletedAt: string;
+}

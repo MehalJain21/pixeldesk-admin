@@ -6,10 +6,11 @@ import PixelButton from "@/components/ui/PixelButton";
 import { useAuth } from "@/context/AuthContext";
 
 const NAV_ITEMS = [
-  { label: "Dashboard", href: "/dashboard", icon: "🏠", ready: true },
-  { label: "Clients", href: "/clients", icon: "👥", ready: true},
-  { label: "Invoices", href: "/invoices", icon: "🧾", ready: true },
-  { label: "Email Logs", href: "/email-logs", icon: "✉️", ready: true },
+  { label: "Dashboard", href: "/dashboard", icon: "🏠", staffOnly: false },
+  { label: "Clients", href: "/clients", icon: "👥", staffOnly: false },
+  { label: "Invoices", href: "/invoices", icon: "🧾", staffOnly: false },
+  { label: "Email Logs", href: "/email-logs", icon: "✉️", staffOnly: false },
+  { label: "Trash", href: "/trash", icon: "🗑️", staffOnly: true },
 ];
 
 export default function Sidebar() {
@@ -19,6 +20,11 @@ export default function Sidebar() {
   const xp = user?.xp?.xp ?? 0;
   const level = user?.xp?.level ?? 1;
   const xpInLevel = xp % 100;
+
+  // Viewers do not see the Trash link
+  const items = NAV_ITEMS.filter(
+    (item) => !item.staffOnly || user?.role !== "VIEWER"
+  );
 
   return (
     <aside className="flex shrink-0 flex-col gap-8 border-b-4 border-line bg-panel p-5 md:min-h-screen md:w-64 md:border-b-0 md:border-r-4">
@@ -30,28 +36,14 @@ export default function Sidebar() {
 
       <nav>
         <ul className="flex flex-col gap-3">
-          {NAV_ITEMS.map((item) => {
+          {items.map((item) => {
             const active = pathname === item.href;
-
-            if (!item.ready) {
-              return (
-                <li
-                  key={item.href}
-                  className="flex items-center justify-between border-l-4 border-transparent px-3 py-2 text-muted opacity-60"
-                >
-                  <span>
-                    {item.icon} {item.label}
-                  </span>
-                  <span className="font-pixel text-[8px] text-sun">SOON</span>
-                </li>
-              );
-            }
 
             return (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className={`flex items-center px-3 py-2 border-l-4 ${
+                  className={`flex items-center border-l-4 px-3 py-2 ${
                     active
                       ? "border-neon bg-panel-2 text-neon"
                       : "border-transparent text-ink hover:bg-panel-2"
