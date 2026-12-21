@@ -127,3 +127,7 @@ canvas {
   background: var(--px-night);
   color: var(--px-ink);
 }
+
+.pixel-input {
+  color-scheme: dark;
+}

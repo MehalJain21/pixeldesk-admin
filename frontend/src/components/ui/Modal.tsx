@@ -6,9 +6,20 @@ interface ModalProps {
   title: string;
   onClose: () => void;
   children: ReactNode;
+  size?: "md" | "lg";
 }
 
-export default function Modal({ title, onClose, children }: ModalProps) {
+const widths = {
+  md: "max-w-lg",
+  lg: "max-w-2xl",
+};
+
+export default function Modal({
+  title,
+  onClose,
+  children,
+  size = "md",
+}: ModalProps) {
   // Escape key closes the window
   useEffect(() => {
     function handleKey(event: KeyboardEvent) {
@@ -25,7 +36,7 @@ export default function Modal({ title, onClose, children }: ModalProps) {
       onClick={onClose}
     >
       <div
-        className="pixel-box max-h-[90vh] w-full max-w-lg overflow-y-auto p-6"
+        className={`pixel-box max-h-[90vh] w-full ${widths[size]} overflow-y-auto p-6`}
         onClick={(event) => event.stopPropagation()}
       >
         <div className="mb-6 flex items-start justify-between gap-4">

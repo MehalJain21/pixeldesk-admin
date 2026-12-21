@@ -32,3 +32,23 @@ export function timeAgo(dateString: string): string {
   const days = Math.floor(hours / 24);
   return `${days} day${days === 1 ? "" : "s"} ago`;
 }
+
+// 2500.5 becomes ₹2,500.50 (invoices need the paise)
+export function formatMoney(amount: number): string {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}
+
+// "2027-01-15T00:00:00.000Z" becomes "15 Jan 2027"
+export function formatDate(dateString: string): string {
+  return new Date(dateString).toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}

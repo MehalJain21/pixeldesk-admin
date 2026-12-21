@@ -80,3 +80,32 @@ export interface Pagination {
   total: number;
   totalPages: number;
 }
+
+
+export interface InvoiceItem {
+  id: number;
+  description: string;
+  quantity: number;
+  price: string | number;
+}
+
+export interface InvoiceClient {
+  id: number;
+  name: string;
+  email: string;
+}
+
+export interface Invoice {
+  id: number;
+  invoiceNumber: string;
+  clientId: number;
+  status: InvoiceStatus;
+  total: string | number;
+  issueDate: string;
+  dueDate: string;
+  paidAt: string | null;
+  createdAt: string;
+  client?: InvoiceClient;
+  items?: InvoiceItem[];
+  _count?: { items: number };
+}

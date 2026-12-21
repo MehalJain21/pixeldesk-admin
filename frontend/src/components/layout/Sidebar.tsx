@@ -8,7 +8,7 @@ import { useAuth } from "@/context/AuthContext";
 const NAV_ITEMS = [
   { label: "Dashboard", href: "/dashboard", icon: "🏠", ready: true },
   { label: "Clients", href: "/clients", icon: "👥", ready: true},
-  { label: "Invoices", href: "/invoices", icon: "🧾", ready: false },
+  { label: "Invoices", href: "/invoices", icon: "🧾", ready: true },
   { label: "Email Logs", href: "/email-logs", icon: "✉️", ready: false },
 ];
 
