@@ -10,6 +10,7 @@ const emailRoutes = require("./routes/email.routes");
 const dashboardRoutes = require("./routes/dashboard.routes");
 const trashRoutes = require("./routes/trash.routes");
 const gamificationRoutes = require("./routes/gamification.routes");
+const aiRoutes = require("./routes/ai.routes");
 
 const app = express();
 
@@ -20,6 +21,7 @@ app.use(helmet());
 app.use(cors({ origin: process.env.CLIENT_URL }));
 app.use(express.json());
 app.use(morgan("dev"));
+app.use("/api/ai", aiRoutes);
 
 // Health check API
 app.get("/api/health", (req, res) => {

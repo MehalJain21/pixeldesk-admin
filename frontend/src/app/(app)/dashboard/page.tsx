@@ -11,6 +11,7 @@ import Heatmap from "@/components/dashboard/Heatmap";
 import { useAuth } from "@/context/AuthContext";
 import { apiFetch } from "@/lib/api";
 import { formatINR } from "@/lib/format";
+import AiInsights from "@/components/dashboard/AiInsights";
 import type {
   ActivityItem,
   DashboardSummary,
@@ -126,6 +127,10 @@ export default function DashboardPage() {
               hint={summary.failedEmails === 0 ? "All good!" : "Check Email Logs"}
               color={summary.failedEmails === 0 ? "neon" : "hot"}
             />
+          </section>
+
+          <section>
+            <AiInsights />
           </section>
 
           <section className="grid gap-6 lg:grid-cols-3">

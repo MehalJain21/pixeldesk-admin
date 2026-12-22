@@ -10,6 +10,7 @@ import PixelButton from "@/components/ui/PixelButton";
 import PixelCard from "@/components/ui/PixelCard";
 import PixelInput from "@/components/ui/PixelInput";
 import PixelSelect from "@/components/ui/PixelSelect";
+import AiEmailModal from "@/components/invoices/AiEmailModal";
 import { useAuth } from "@/context/AuthContext";
 import { apiFetch } from "@/lib/api";
 import { formatDate, formatMoney } from "@/lib/format";
@@ -47,6 +48,7 @@ export default function InvoicesPage() {
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<Invoice | null>(null);
   const [deleting, setDeleting] = useState<Invoice | null>(null);
+  const [aiFor, setAiFor] = useState<Invoice | null>(null);
   const [saving, setSaving] = useState(false);
   const [modalError, setModalError] = useState("");
 
@@ -435,6 +437,18 @@ export default function InvoicesPage() {
               <p className="mr-auto text-muted">No actions for this invoice.</p>
             )}
 
+                        {canEdit && (
+              <PixelButton
+                variant="ghost"
+                disabled={saving}
+                onClick={() => {
+                  setAiFor(viewing);
+                  setViewing(null);
+                }}
+              >
+                AI write
+              </PixelButton>
+            )}
             {canRemove && (
               <PixelButton
                 variant="danger"
@@ -495,6 +509,16 @@ export default function InvoicesPage() {
             onCancel={closeForm}
           />
         </Modal>
+      )}
+
+          {/* AI email draft */}
+      {aiFor && (
+        <AiEmailModal
+          invoiceId={aiFor.id}
+          invoiceNumber={aiFor.invoiceNumber}
+          clientName={aiFor.client?.name ?? "the client"}
+          onClose={() => setAiFor(null)}
+        />
       )}
 
       {/* Delete question */}

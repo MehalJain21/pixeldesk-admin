@@ -1,6 +1,6 @@
 async function askAI(prompt) {
   const apiKey = process.env.GEMINI_API_KEY;
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
   if (!apiKey) {
     throw new Error("GEMINI_API_KEY is missing in .env");
@@ -16,6 +16,7 @@ async function askAI(prompt) {
     },
     body: JSON.stringify({
       contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { maxOutputTokens: 2048 },
     }),
   });
 
@@ -26,12 +27,23 @@ async function askAI(prompt) {
     throw new Error(msg);
   }
 
-  const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+  const candidate = data?.candidates?.[0];
+
+  // Join ALL parts of the answer, not only the first one
+  const text = (candidate?.content?.parts || [])
+    .map((part) => part.text || "")
+    .join("")
+    .trim();
+
+  if (candidate?.finishReason && candidate.finishReason !== "STOP") {
+    console.warn("AI finishReason:", candidate.finishReason);
+  }
+
   if (!text) {
     throw new Error("AI returned an empty answer");
   }
 
-  return text.trim();
+  return text;
 }
 
 module.exports = { askAI };

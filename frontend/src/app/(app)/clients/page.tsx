@@ -10,6 +10,7 @@ import PixelButton from "@/components/ui/PixelButton";
 import PixelCard from "@/components/ui/PixelCard";
 import PixelInput from "@/components/ui/PixelInput";
 import PixelSelect from "@/components/ui/PixelSelect";
+import ClientSummaryModal from "@/components/clients/ClientSummaryModal";
 import { useAuth } from "@/context/AuthContext";
 import { apiFetch, downloadFile } from "@/lib/api";
 import { useDebounce } from "@/lib/useDebounce";
@@ -44,6 +45,7 @@ export default function ClientsPage() {
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<Client | null>(null);
   const [deleting, setDeleting] = useState<Client | null>(null);
+  const [summaryFor, setSummaryFor] = useState<Client | null>(null);
   const [saving, setSaving] = useState(false);
   const [modalError, setModalError] = useState("");
 
@@ -255,7 +257,14 @@ export default function ClientsPage() {
                     {client._count?.invoices ?? 0}
                   </td>
                   <td className="py-3">
-                    <div className="flex justify-end gap-3">
+                                        <div className="flex justify-end gap-3">
+                      <PixelButton
+                        className="px-3 py-2"
+                        onClick={() => setSummaryFor(client)}
+                      >
+                        AI
+                      </PixelButton>
+
                       {canEdit && (
                         <PixelButton
                           variant="ghost"
@@ -329,6 +338,14 @@ export default function ClientsPage() {
             onCancel={closeForm}
           />
         </Modal>
+      )}
+
+          {summaryFor && (
+        <ClientSummaryModal
+          clientId={summaryFor.id}
+          clientName={summaryFor.name}
+          onClose={() => setSummaryFor(null)}
+        />
       )}
 
       {deleting && (
