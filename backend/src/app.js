@@ -13,6 +13,9 @@ const gamificationRoutes = require("./routes/gamification.routes");
 
 const app = express();
 
+const setupSwagger = require("./swagger");
+setupSwagger(app);
+
 app.use(helmet());
 app.use(cors({ origin: process.env.CLIENT_URL }));
 app.use(express.json());
