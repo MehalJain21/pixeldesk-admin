@@ -12,7 +12,21 @@ const trashRoutes = require("./routes/trash.routes");
 const gamificationRoutes = require("./routes/gamification.routes");
 const aiRoutes = require("./routes/ai.routes");
 
+const rateLimit = require("express-rate-limit");
+
 const app = express();
+
+// Render sits behind a proxy, so trust the first proxy to see the real visitor IP
+app.set("trust proxy", 1);
+
+// Max 10 login or register tries per 15 minutes from one IP
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: "Too many attempts. Please try again in 15 minutes." },
+});
 
 const setupSwagger = require("./swagger");
 setupSwagger(app);
@@ -28,6 +42,8 @@ app.get("/api/health", (req, res) => {
   res.json({ status: "OK", app: "PixelDesk Admin", time: new Date() });
 });
 
+app.use("/api/auth/login", authLimiter);
+app.use("/api/auth/register", authLimiter);
 app.use("/api/auth", authRoutes);
 app.use("/api/clients", clientRoutes);
 app.use("/api/invoices", invoiceRoutes);
