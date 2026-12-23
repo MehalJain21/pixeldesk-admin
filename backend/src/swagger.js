@@ -7,7 +7,7 @@ const spec = {
     version: "1.0.0",
     description: "Clients, invoices, email logs, trash and XP rewards.",
   },
-  servers: [{ url: "http://localhost:5000" }],
+  servers: [{ url: "/" }],
   components: {
     securitySchemes: {
       bearerAuth: { type: "http", scheme: "bearer", bearerFormat: "JWT" },
