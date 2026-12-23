@@ -44,13 +44,14 @@ export default function Sidebar() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className={`flex items-center border-l-4 px-3 py-2 ${
+                                  className={`nav-link flex items-center border-l-4 px-3 py-2 ${
                     active
                       ? "border-neon bg-panel-2 text-neon"
                       : "border-transparent text-ink hover:bg-panel-2"
                   }`}
                 >
-                  {item.icon} {item.label}
+                  <span className="nav-icon mr-2 inline-block">{item.icon}</span>
+                  {item.label}
                 </Link>
               </li>
             );
@@ -69,7 +70,10 @@ export default function Sidebar() {
             LVL {level} · {xp} XP
           </p>
           <div className="mt-2 h-3 border-2 border-black bg-panel">
-            <div className="h-full bg-sun" style={{ width: `${xpInLevel}%` }} />
+            <div
+              className="shine h-full bg-sun transition-all duration-500"
+              style={{ width: `${xpInLevel}%` }}
+            />
           </div>
         </div>
 

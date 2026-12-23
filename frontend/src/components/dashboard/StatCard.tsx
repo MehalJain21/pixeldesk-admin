@@ -1,3 +1,7 @@
+"use client";
+
+import { useCountUp } from "@/lib/useCountUp";
+
 type Color = "neon" | "hot" | "sun" | "sky";
 
 interface StatCardProps {
@@ -20,13 +24,14 @@ export default function StatCard({
   hint,
   color = "neon",
 }: StatCardProps) {
+  const shown = useCountUp(value);
   return (
     <div className="pixel-box p-5">
       <p className="font-pixel text-[10px] uppercase leading-relaxed text-muted">
         {label}
       </p>
       <p className={`mt-4 font-pixel text-xl leading-relaxed ${colors[color]}`}>
-        {value}
+              {shown}
       </p>
       {hint && <p className="mt-3 text-muted">{hint}</p>}
     </div>

@@ -242,3 +242,22 @@ tbody tr:nth-child(8) { animation-delay: 280ms; }
 @media (prefers-reduced-motion: reduce) {
   .px-loader span { animation: none !important; }
 }
+
+/* ===== Batch 2, part 2: sidebar ===== */
+
+.nav-link {
+  transition:
+    transform 80ms steps(2),
+    background-color 80ms steps(2);
+}
+.nav-link:hover {
+  transform: translateX(6px);
+}
+.nav-link:hover .nav-icon {
+  animation: px-float 600ms steps(3) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link:hover { transform: none; }
+  .nav-link:hover .nav-icon { animation: none !important; }
+}
