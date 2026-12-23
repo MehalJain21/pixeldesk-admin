@@ -12,6 +12,8 @@ import { useAuth } from "@/context/AuthContext";
 import { apiFetch } from "@/lib/api";
 import { formatINR } from "@/lib/format";
 import AiInsights from "@/components/dashboard/AiInsights";
+import PixelLoader from "@/components/ui/PixelLoader";
+import Typewriter from "@/components/ui/Typewriter";
 import type {
   ActivityItem,
   DashboardSummary,
@@ -70,7 +72,7 @@ export default function DashboardPage() {
        <div className="page-enter flex flex-col gap-8">
       <header>
         <h1 className="font-pixel text-lg uppercase leading-relaxed text-neon">
-          Welcome back, {user?.name}
+                  <Typewriter text={`Welcome back, ${user?.name ?? ""}`} />
           <span className="blink">_</span>
         </h1>
         <p className="mt-2 text-muted">Here is how your business is doing.</p>
@@ -83,9 +85,7 @@ export default function DashboardPage() {
       )}
 
       {!data && !error && (
-        <p className="animate-pulse font-pixel text-xs text-sun">
-          LOADING DATA...
-        </p>
+        <PixelLoader text="LOADING DATA" />
       )}
 
       {data && summary && (
