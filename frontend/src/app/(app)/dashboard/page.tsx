@@ -67,7 +67,7 @@ export default function DashboardPage() {
   const summary = data?.summary;
 
   return (
-    <div className="flex flex-col gap-8">
+       <div className="page-enter flex flex-col gap-8">
       <header>
         <h1 className="font-pixel text-lg uppercase leading-relaxed text-neon">
           Welcome back, {user?.name}
@@ -90,7 +90,7 @@ export default function DashboardPage() {
 
       {data && summary && (
         <>
-          <section className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+                   <section className="stagger grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
             <StatCard
               label="Revenue this month"
               value={formatINR(summary.revenue.thisMonth)}

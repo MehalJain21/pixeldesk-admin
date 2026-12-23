@@ -32,11 +32,11 @@ export default function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+          className="modal-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
       onClick={onClose}
     >
       <div
-        className={`pixel-box max-h-[90vh] w-full ${widths[size]} overflow-y-auto p-6`}
+               className={`modal-pop pixel-box max-h-[90vh] w-full ${widths[size]} overflow-y-auto p-6`}
         onClick={(event) => event.stopPropagation()}
       >
         <div className="mb-6 flex items-start justify-between gap-4">
